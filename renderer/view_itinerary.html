@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Travel Itineraries - World Explorer</title>
+  <link rel="stylesheet" href="view_itinerary.css">
+</head>
+<body>
+  <header>
+    <div class="logo">World Explorer</div>
+      <nav>
+          <a href="index.html">Home</a>
+          <a href="view_itinerary.html">View Itineraries</a>
+          <a href="explore.html">Explore</a>
+          <a href="travel_guide.html" class="active">Travel Guide</a>
+      </nav>
+      <button id="planTripBtn" class="cta-btn">Plan Your Trip</button>
+  </header>
+
+  <div class="container">
+    <!-- Enhanced Header -->
+    <div class="page-header">
+      <h1>My Travel Itineraries</h1>
+      <p class="page-subtitle">Manage and organize your travel plans</p>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-wrapper">
+      <table class="itinerary-table" id="itineraryTable">
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Date</th>
+            <th>Duration</th>
+            <th>Plan</th>
+            <th>Theme</th>
+            <th>Transportation</th>
+            <th>Budget (MYR)</th>
+            <th>Notes</th>
+            <th>Attractions</th>
+            <th>Packing list</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="itineraryList">
+          <!-- Itineraries will be populated here by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Enhanced Update Modal -->
+  <div id="updateModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Update Itinerary</h2>
+      <form id="updateForm">
+        <input type="hidden" id="updateIndex">
+        
+        <label>Country:</label>
+        <input type="text" id="updateCountry" readonly>
+        <p class="country-help-text">
+          🔍 Search for a different country on the main page to create a new itinerary
+        </p>
+        
+        <label>Date:</label>
+        <input type="date" id="updateDate" required>
+
+        <label>Duration:</label>
+        <input type="number" id="updateDuration" min="1" required>
+
+        <label>Plan:</label>
+        <textarea id="updatePlan" placeholder="Describe your plan..."></textarea>
+
+        <label>Theme:</label>
+        <select id="updateTheme">
+          <option value="Adventure">Adventure</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Relaxing">Relaxing</option>
+          <option value="Family">Family</option>
+          <option value="Romantic">Romantic</option>
+          <option value="Nature">Nature</option>
+          <option value="Food">Food</option>
+        </select>
+
+        <label>Transportation:</label>
+        <select id="updateTransport">
+          <option value="Car">Car</option>
+          <option value="Public Transport">Public Transport</option>
+          <option value="Bicycle">Bicycle</option>
+          <option value="Walking">Walking</option>
+          <option value="Flight">Flight</option>
+          <option value="Train">Train</option>
+        </select>
+
+        <label>Budget (MYR):</label>
+        <input type="number" id="updateBudget" min="0" placeholder="Approximate budget" required>
+
+        <label>Notes:</label>
+        <textarea id="updateNotes" placeholder="Any special notes..."></textarea>
+
+        <label>Attractions:</label>
+        <textarea id="updateAttractions" placeholder="Top places to visit..."></textarea>
+
+        <label>Packing List:</label>
+        <textarea id="updatePacking" placeholder="Items to bring..."></textarea>
+
+        <div class="button-group">
+          <button type="submit">💾 Update Itinerary</button>
+          <button type="button" id="cancelUpdate">❌ Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="view_itinerary.js"></script>
+  <!-- Footer -->
+  <footer>
+      <p>&copy; 2024 World Explorer. All rights reserved.</p>
+  </footer>
+</body>
+</html>

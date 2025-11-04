@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+
+/* ===== GENERAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+  background-image: url("images/places.jpeg");
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.3) 0%, rgba(220, 20, 60, 0.3) 100%);
+  z-index: -1;
+}
+
+/* ===== HEADER STYLES ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.98) 0%, rgba(220, 20, 60, 0.95) 100%);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid rgba(255,255,255,0.1);
+}
+
+header .logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  background: linear-gradient(45deg, #fff, #f3bebe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header nav {
+  display: flex;
+  gap: 30px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  padding: 8px 16px;
+  border-radius: 25px;
+  position: relative;
+}
+
+header nav a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #f3bebe;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+header nav a:hover {
+  color: #f3bebe;
+  background: rgba(255,255,255,0.1);
+}
+
+header nav a:hover::before {
+  width: 80%;
+}
+
+/* Highlight current page in navigation */
+header nav a[href="explore.html"] {
+  background: rgba(255,255,255,0.2);
+  color: #f3bebe;
+}
+
+header nav a[href="explore.html"]::before {
+  width: 80%;
+  background: #f3bebe;
+}
+
+header .cta-btn {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  color: #800020;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+header .cta-btn:hover {
+  background: linear-gradient(135deg, #DC143C 0%, #800020 100%);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(220, 20, 60, 0.4);
+}
+
+/* ===== HERO SECTION ===== */
+.explore-hero {
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Alternative method with pseudo-element overlay */
+.explore-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.explore-hero .container {
+    position: relative;
+    z-index: 2;
+}
+.hero-content h1 {
+  position: relative;
+  z-index: 2;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(45deg, #fff, #eecccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 0.9;
+  
+}
+
+/* ===== DESTINATIONS SECTION ===== */
+.destinations-section {
+  padding: 80px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  margin: 0 20px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #800020;
+  margin-bottom: 15px;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Destinations Grid */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+/* Destination Card */
+.destination-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.destination-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.card-image {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover .card-image img {
+  transform: scale(1.1);
+}
+
+.country-flag {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.9);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.card-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #800020;
+  margin-bottom: 8px;
+}
+
+.location {
+  color: #DC143C;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.location::before {
+  content: '📍';
+}
+
+.description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.highlight {
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.1) 0%, rgba(220, 20, 60, 0.05) 100%);
+  color: #800020;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(128, 0, 32, 0.2);
+}
+
+.explore-btn {
+  background: linear-gradient(135deg, #800020 0%, #DC143C 100%);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(128, 0, 32, 0.3);
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+
+.explore-btn:hover {
+  background: linear-gradient(135deg, #DC143C 0%, #800020 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(220, 20, 60, 0.4);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(135deg, rgba(128,0,32,0.95) 0%, rgba(220,20,60,0.9) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 80px;
+  border-top: 5px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  header {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  header nav {
+    gap: 15px;
+  }
+  
+  header .logo {
+    font-size: 24px;
+  }
+  
+  header nav a {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  
+  .explore-hero {
+    padding: 80px 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .destinations-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .section-header h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .destinations-section {
+    padding: 50px 15px;
+    margin: 0 15px;
+  }
+  
+  .card-content {
+    padding: 20px;
+  }
+}

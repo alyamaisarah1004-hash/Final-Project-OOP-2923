@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>World Explorer - Search</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="images/map-vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    <header>
+        <div class="logo">World Explorer</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="view_itinerary.html">View Itineraries</a>
+            <a href="explore.html">Explore</a>
+            <a href="travel_guide.html" class="active">Travel Guide</a>
+        </nav>
+        <button id="planTripBtn" class="cta-btn">Plan Your Trip</button>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Your Next Adventure</h1>
+        <p class="subtitle">Explore countries, plan trips, and create unforgettable travel experiences</p>
+        <div class="search-bar">
+            <input type="text" id="countryInput" placeholder="Enter country name">
+            <button id="searchBtn">Search</button>
+        </div>
+    </section>
+
+    <div id="result" class="country-info"></div>
+
+    <footer>
+        <p>&copy; 2024 World Explorer. All rights reserved.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

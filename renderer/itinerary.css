@@ -1,0 +1,501 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+
+/* ===== GENERAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-image: url('./images/places.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.4) 0%, rgba(220, 20, 60, 0.3) 100%);
+  z-index: -1;
+}
+
+/* ===== ENHANCED HEADER ===== */
+header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  position: relative;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #800020, #DC143C);
+  border-radius: 2px;
+}
+
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.368);
+  background: linear-gradient(45deg, #fff, #f3bebe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  letter-spacing: 1.5px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  font-weight: 300;
+}
+
+
+/* ===== FULL WIDTH CONTAINER ===== */
+.container {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%);
+  color: #333;
+  border-radius: 25px;
+  padding: 50px;
+  margin: 20px auto 60px;
+  width: 95%;
+  max-width: 95vw; /* Changed from fixed 900px to viewport width */
+  box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #800020, #DC143C, #800020);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ===== ENHANCED FORM STYLES ===== */
+#itineraryForm {
+  position: relative;
+  width: 100%;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.form-header::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #800020, #DC143C);
+  border-radius: 2px;
+}
+
+.form-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #800020;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle-form {
+  font-size: 1.2rem;
+  color: #800020;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  font-weight: 300;
+}
+
+/* Form Grid Layout - Better spacing */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Enhanced Labels */
+form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #800020;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Enhanced Input Fields - Full width within their containers */
+form input[type="text"],
+form input[type="date"],
+form input[type="number"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 15px;
+  border: 2px solid rgba(128, 0, 32, 0.2);
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+  resize: vertical;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.9);
+  font-family: 'Lato', sans-serif;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #800020;
+  box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+  outline: none;
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+form textarea {
+  min-height: 120px;
+  max-height: 250px;
+  line-height: 1.5;
+  width: 100%;
+}
+
+/* Select Arrow Styling */
+form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23800020' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 16px;
+}
+
+/* Placeholder Styling */
+form input::placeholder,
+form textarea::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* ===== ENHANCED BUTTONS ===== */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 50px;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  padding: 20px 35px;
+  border: none;
+  border-radius: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+#saveBtn {
+  background: linear-gradient(135deg, #800020 0%, #DC143C 100%);
+  color: #fff;
+}
+
+#saveBtn:hover {
+  background: linear-gradient(135deg, #DC143C 0%, #800020 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(220, 20, 60, 0.4);
+}
+
+#backBtn {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  color: #fff;
+}
+
+#backBtn:hover {
+  background: linear-gradient(135deg, #5a6268 0%, #6c757d 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(90, 98, 104, 0.4);
+}
+
+/* ===== FORM SECTIONS STYLING ===== */
+.form-section {
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.03) 0%, rgba(220, 20, 60, 0.02) 100%);
+  padding: 30px;
+  border-radius: 20px;
+  border-left: 5px solid #800020;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.form-section:hover {
+  transform: translateX(5px);
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.05) 0%, rgba(220, 20, 60, 0.03) 100%);
+}
+
+.form-section h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #800020;
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-section h3::before {
+  font-size: 1.4rem;
+}
+
+/* ===== COUNTRY DISPLAY ===== */
+.country-display {
+  background: linear-gradient(135deg, rgba(128, 0, 32, 0.1) 0%, rgba(220, 20, 60, 0.05) 100%);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 35px;
+  border: 2px dashed #800020;
+  width: 100%;
+}
+
+.country-display h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #800020;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animations to form elements */
+.form-group {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 95vw;
+    padding: 40px 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 25px;
+    margin: 20px auto 40px;
+    width: 95%;
+    max-width: 95vw;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 18px 25px;
+  }
+  
+  .form-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .form-section {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 25px 20px;
+    margin: 15px auto 30px;
+    width: 95%;
+    max-width: 95vw;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  header {
+    padding: 30px 15px 20px;
+  }
+  
+  form input[type="text"],
+  form input[type="date"],
+  form input[type="number"],
+  form select,
+  form textarea {
+    padding: 15px;
+  }
+  
+  .form-section {
+    padding: 20px;
+  }
+  
+  .form-section h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===== VALIDATION STYLES ===== */
+form input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: #DC143C;
+  background: rgba(220, 20, 60, 0.05);
+}
+
+form input:valid:not(:focus):not(:placeholder-shown) {
+  border-color: #2E8B57;
+  background: rgba(46, 139, 87, 0.05);
+}
+
+/* ===== LOADING STATE ===== */
+.loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+.container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: rgba(128, 0, 32, 0.1);
+  border-radius: 10px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #800020, #DC143C);
+  border-radius: 10px;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #DC143C, #800020);
+}
